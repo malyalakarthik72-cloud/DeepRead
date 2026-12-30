@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+backend/.env
+frontend/.env
+*.env.txt
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+
+# ChromaDB & local uploads
+chroma_db/
+backend/chroma_db/
+uploads/
+backend/uploads/
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
