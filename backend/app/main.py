@@ -63,6 +63,11 @@ def create_app() -> FastAPI:
                 if candidate.is_relative_to(STATIC_DIR) and candidate.is_file():
                     return FileResponse(candidate)
             return FileResponse(index_file)
+    else:
+
+        @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+        async def root():
+            return {"service": settings.app_name, "status": "ok", "health": "/health"}
 
     return app
 

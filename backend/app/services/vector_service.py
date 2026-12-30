@@ -1,3 +1,4 @@
+import gc
 from pathlib import Path
 import threading
 from typing import Any
@@ -9,7 +10,8 @@ from app.config import BASE_DIR, settings
 from app.services.pdf_service import ParsedPDF
 
 COLLECTION_NAME = "deepread_chunks"
-UPSERT_BATCH_SIZE = 100
+# Small batches keep peak ONNX embedding RAM low on 512 MB free-tier containers
+UPSERT_BATCH_SIZE = 4
 
 
 def _resolve_persist_dir(raw_dir: str) -> str:
@@ -148,6 +150,8 @@ class VectorService:
                 documents=documents[start:end],
                 metadatas=metadatas[start:end],
             )
+            if len(ids) > UPSERT_BATCH_SIZE * 2:
+                gc.collect()
 
         return len(ids)
 
